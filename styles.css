@@ -1,0 +1,277 @@
+:root {
+  font-family: "Trebuchet MS", "Arial Black", system-ui, sans-serif;
+  color: #171717;
+  background: #fff5a8;
+  font-size: 16px;
+  --ink: #171717;
+  --yellow: #ffe65a;
+  --red: #ff4f45;
+  --blue: #54c7ec;
+  --pink: #ff87b2;
+  --surface: #fffdf2;
+  --muted: #555;
+  --success: #167c3a;
+  --error: #bd1d22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 980px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  line-height: 1.55;
+  background-color: #fff7bc;
+  background-image:
+    radial-gradient(var(--ink) 0.75px, transparent 0.75px),
+    radial-gradient(var(--ink) 0.75px, transparent 0.75px);
+  background-position: 0 0, 5px 5px;
+  background-size: 10px 10px;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  display: inline-block;
+  margin: 8px 0 16px;
+  padding: 8px 14px;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: var(--ink);
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+
+h2 {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+p {
+  color: #475569;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+nav a,
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  padding: 9px 15px;
+  background: var(--blue);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+nav a:hover,
+.card-link:hover {
+  transform: translate(3px, 3px) rotate(-1deg);
+  background: var(--pink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card,
+section {
+  background: var(--surface);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms ease;
+}
+
+.card:hover {
+  transform: rotate(1deg) translateY(-3px);
+  background: #fff;
+}
+
+.card h2 {
+  margin-top: 4px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 600px;
+}
+
+label {
+  font-weight: 900;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border-radius: 5px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 500px;
+  padding: 11px 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 #b8dcef;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px dashed var(--red);
+  outline-offset: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+button {
+  width: max-content;
+  max-width: 100%;
+  padding: 11px 18px;
+  border: 3px solid var(--ink);
+  background: var(--red);
+  color: #fff;
+  font-weight: 950;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+button:hover {
+  transform: translate(3px, 3px);
+  background: #ff6b5f;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.message {
+  padding: 13px 15px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.error,
+small {
+  color: var(--error);
+  min-height: 1.4em;
+}
+
+.success {
+  color: var(--success);
+  min-height: 1.4em;
+}
+
+small {
+  display: block;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  text-align: left;
+}
+
+th {
+  background: var(--yellow);
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 18px 14px 32px;
+  }
+
+  .card,
+  section {
+    padding: 16px;
+  }
+
+  nav a,
+  .card-link {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+}
